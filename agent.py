@@ -42,7 +42,8 @@ Report:
 
 AGENT_RULES = """You help a hospital follow-up team. A report asks for follow-up and you must draft a task for staff.
 First call find_patient. If exactly one patient is found, call create_task.
-If none or more than one is found, call ask_a_person. Never guess a patient. Use one tool at a time."""
+If none or more than one is found, call ask_a_person. Never guess a patient. Use one tool at a time.
+In the action, keep every condition and time from the report, such as "if no older films are available" or "in 6 weeks"."""
 
 
 class AIUnavailable(Exception):
@@ -59,7 +60,7 @@ TOOLS = [
     tool("find_patient", "Look up the patient this report belongs to.", {"report_id": "the report number"}),
     tool("create_task", "Draft a follow-up task. Use only when exactly one patient was found.",
          {"patient_id": "the patient_id returned by find_patient",
-          "action": "one short sentence saying what staff should arrange"}),
+          "action": "one short sentence saying what staff should arrange, including any condition or time in the report"}),
     tool("ask_a_person", "Hand over to staff. Use when no patient or more than one patient was found.",
          {"reason": "why a person needs to look at this"}),
 ]

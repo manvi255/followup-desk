@@ -132,8 +132,11 @@ def own_reports_tab():
         st.caption(f"This demo handles up to {left} reports at a time, so it will use the first {left}.")
     if left == 0:
         st.info("The live demo has reached its limit. Please try again later.")
-    if st.button("Run the agent", type="primary", disabled=not ready or left == 0):
-        run_own_reports(ai, ready[:left])
+    if st.button("Run the agent", type="primary", disabled=left == 0):
+        if ready:
+            run_own_reports(ai, ready[:left])
+        else:
+            st.warning("Add a report first.")
 
     own = st.session_state.get("own")
     if not own:
@@ -147,7 +150,8 @@ def own_reports_tab():
                 st.markdown(f"**Follow-up needed:** {task['action']}")
                 st.caption(f"Invented patient {task['patient_id']} · {task['status']}")
             elif result["outcome"] == "no follow-up":
-                st.markdown("**No follow-up needed**")
+                st.markdown("**This report doesn't ask for follow-up**")
+                st.caption("This is not medical advice. The patient may still need care.")
             else:
                 st.markdown("**Sent to a person**")
                 st.text(result["detail"])
@@ -177,9 +181,9 @@ st.write("Finds X-ray reports that ask for another check, and drafts a task for 
 st.info("The example tabs use invented reports with pre-written AI answers. "
         "**Try your own** uses the live AI. All patients are invented.")
 
-to_approve, person, nothing, done, own, results = st.tabs([
-    f"To approve ({len(waiting)})", f"Needs a person ({len(needs_person)})",
-    f"No follow-up ({len(no_follow_up)})", f"Decided ({len(decided)})", "Try your own", "Test results"])
+to_approve, own, person, nothing, done, results = st.tabs([
+    f"To approve ({len(waiting)})", "Try your own", f"Needs a person ({len(needs_person)})",
+    f"Nothing requested ({len(no_follow_up)})", f"Decided ({len(decided)})", "Test results"])
 
 with to_approve:
     if not waiting:
@@ -203,7 +207,8 @@ with person:
                 st.caption(f"The AI's quote was: \"{report['evidence']}\"")
 
 with nothing:
-    st.write("These reports don't ask for another check, even if they mention a finding.")
+    st.write("These reports don't ask for another check, even if they mention a finding. "
+             "That doesn't mean the patient is healthy.")
     for report in no_follow_up:
         with st.container(border=True):
             st.markdown(f"**Report {report['id']}**")

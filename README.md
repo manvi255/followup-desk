@@ -2,6 +2,8 @@
 
 An AI agent that reads chest X-ray reports, finds the ones that ask for another check, and drafts a task for hospital staff to approve.
 
+**[Try the live demo](https://followup-desk-rkudaftihcivd8vmfbw2je.streamlit.app/)** (it may take a minute to wake up)
+
 **This is a prototype.** The reports are real and public. The patients and the clinic system are made up. It has never been used in a hospital.
 
 ## The problem
@@ -81,6 +83,9 @@ The agent uses prompt 3.
 | The AI flagged serious findings that asked for nothing | It reacted to worrying words | The new prompt looks for the request first |
 | The first cleaning code deleted letters from words, while row counts still looked right | The pattern for spaces was read as a list of letters | Fixed the pattern and added a check that compares the words before and after |
 | The agent froze for more than 10 minutes | Not confirmed. The AI service or the notebook connection stopped replying, and the code had no time limit for the AI | Added a time limit. The report now goes to a person |
+| The live app was refused by Databricks | Its access token could only read, not ask the model questions | Changed the token to allow model queries, and nothing else |
+| The agent drafted "Arrange a CT" when the report said "if no older films are available" | The instructions didn't say to keep conditions | Told the agent to keep every condition and time |
+| The screen said "No follow-up needed" for a serious finding | The report asked for nothing, but the wording sounded like medical advice | It now says "This report doesn't ask for follow-up" |
 
 I also broke the clinic system on purpose:
 
@@ -119,5 +124,3 @@ The reports and labels are not in this repository, because the dataset's licence
 - Move the clinic API to its own server.
 
 I built this with help from an AI assistant, which wrote much of the code. I ran the tests, labelled the reports and made the final decisions.
-## Link 
-https://followup-desk-rkudaftihcivd8vmfbw2je.streamlit.app/
