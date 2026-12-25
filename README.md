@@ -29,7 +29,12 @@ It doesn't read X-ray images, diagnose anyone or contact patients.
 
 ## The approval screen
 
-`streamlit_app.py` is where staff approve or reject tasks. It uses the clinic API in `clinic_api.py`. It runs on invented reports with pre-written AI answers, so anyone can try it without a Databricks account. It is not connected to the live agent.
+`streamlit_app.py` is where staff approve or reject tasks. It has two parts:
+
+- **Example tabs** use invented reports with pre-written AI answers, so they always work.
+- **Try your own** takes a pasted report or a CSV, cleans it, and runs the live agent on it. Each report gets an invented patient. It needs a column called `report_text`, or columns called `findings` and `impression`.
+
+The live part needs `DATABRICKS_HOST` and `DATABRICKS_TOKEN` in Streamlit's secrets. They are never stored in this repository. The app limits how many reports it reads, to protect the free AI quota.
 
 To run it on your own computer:
 
@@ -110,7 +115,7 @@ The reports and labels are not in this repository, because the dataset's licence
 ## Next steps
 
 - Ask a doctor or medical student to check the labels.
-- Connect the approval screen to the live agent.
+- Save tasks and decisions permanently. The app forgets them when the page is reloaded.
 - Move the clinic API to its own server.
 
 I built this with help from an AI assistant, which wrote much of the code. I ran the tests, labelled the reports and made the final decisions.
